@@ -8,8 +8,10 @@ from statval.bootstrap import (
     bootstrap_percentile_interval,
     bootstrap_replicates,
     mean_statistic,
+    median_statistic,
     pairs_bootstrap_slope,
 )
+from statval.intervals import interval_covers
 
 
 def test_bootstrap_is_deterministic_with_seed() -> None:
@@ -39,3 +41,18 @@ def test_pairs_bootstrap_slope_reproducible_and_centred() -> None:
     s2 = pairs_bootstrap_slope(x, y, n_boot=150, seed=2026)
     assert np.allclose(s1, s2, equal_nan=True)
     assert abs(float(np.nanmean(s1)) - 1.7) < 0.2
+
+
+def test_percentile_interval_for_the_median_covers_a_normal_median() -> None:
+    rng = np.random.default_rng(2026)
+    n_reps = 80
+    hits = 0
+    for i in range(n_reps):
+        sample = rng.normal(loc=2.0, scale=1.0, size=60)
+        low, high, _ = bootstrap_percentile_interval(
+            sample, median_statistic, n_boot=250, alpha=0.05, seed=1000 + i
+        )
+        if interval_covers((low, high), 2.0):
+            hits += 1
+    coverage = hits / n_reps
+    assert abs(coverage - 0.95) < 0.12

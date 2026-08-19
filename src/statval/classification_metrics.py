@@ -175,4 +175,52 @@ def accuracy_misleading_demo(
     return {
         "majority_classifier": majority_metrics,
         "logistic_threshold_0_5": fitted,
+        "scores": scores,
+        "y": y,
     }
+
+
+def threshold_meeting_recall(
+    y: ArrayLike,
+    scores: ArrayLike,
+    min_recall: float,
+) -> float:
+    """Largest threshold whose recall is at least ``min_recall``.
+
+    This is the laboratory correction of a default 0.5 cutoff on a rare
+    class: move the threshold until the recall target is met. Precision
+    will typically fall. If no threshold meets the target, return the
+    smallest score (classify everyone as positive).
+    """
+    if not 0.0 < min_recall <= 1.0:
+        raise ValueError("min_recall must lie in (0, 1]")
+    yv = np.asarray(y, dtype=int).reshape(-1)
+    sv = np.asarray(scores, dtype=float).reshape(-1)
+    if yv.size != sv.size:
+        raise ValueError("y and scores must have the same length")
+    candidates = np.unique(sv)
+    candidates = np.sort(candidates)[::-1]
+    chosen = float(sv.min()) if sv.size else 0.0
+    for tau in candidates:
+        m = binary_metrics(yv, predict_at_threshold(sv, threshold=float(tau)))
+        if m["recall"] >= min_recall:
+            chosen = float(tau)
+            break
+    return chosen
+
+
+def recall_oriented_demo(
+    n: int = 2500,
+    prevalence: float = 0.05,
+    min_recall: float = 0.50,
+    seed: int | np.random.Generator | None = 2026,
+) -> dict[str, dict[str, float] | float]:
+    """Same rare-event DGP, with a threshold chosen to meet a recall floor."""
+    demo = accuracy_misleading_demo(n=n, prevalence=prevalence, seed=seed)
+    y = demo.pop("y")
+    scores = demo.pop("scores")
+    tau = threshold_meeting_recall(y, scores, min_recall=min_recall)
+    oriented = binary_metrics(y, predict_at_threshold(scores, threshold=tau))
+    oriented["threshold"] = tau
+    demo["logistic_recall_oriented"] = oriented
+    return demo

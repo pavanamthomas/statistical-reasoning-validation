@@ -18,10 +18,8 @@ Details: `docs/failures_and_corrections.md`.
 
 ## Open (issues)
 
-1. Coverage studies use a Normal mean or the stated OLS DGP. Bootstrap percentile intervals for the median, or BCa, are not implemented.
-2. Multiple-testing adjustments are discussed in the catalogue and not implemented as a simulation module.
-3. Survey weights, clustered dependence beyond the OLS hetero DGP, and missing-data mechanisms are out of scope.
-4. The error catalogue can grow; new entries need an incorrect claim, a reason it fails, a correction, and an example. Filler entries are not useful.
+1. BCa bootstrap intervals are not implemented; the median uses a percentile interval.
+2. Survey weights and clustered dependence beyond the OLS hetero DGP remain out of scope.
 
 ## Explicitly not in scope
 

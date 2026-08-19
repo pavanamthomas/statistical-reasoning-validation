@@ -9,6 +9,7 @@ from statval.classification_metrics import (
     binary_metrics,
     confusion_counts,
     metrics_from_counts,
+    recall_oriented_demo,
     threshold_tradeoff,
 )
 
@@ -39,6 +40,16 @@ def test_accuracy_high_recall_poor_on_imbalanced_dgp() -> None:
     assert fitted["accuracy"] > 0.85
     assert fitted["recall"] < 0.35
     assert fitted["accuracy"] > fitted["recall"]
+
+
+def test_recall_oriented_threshold_raises_recall_on_the_same_dgp() -> None:
+    demo = recall_oriented_demo(n=2500, prevalence=0.05, min_recall=0.50, seed=2026)
+    majority = demo["majority_classifier"]
+    default = demo["logistic_threshold_0_5"]
+    oriented = demo["logistic_recall_oriented"]
+    assert majority["recall"] == 0.0
+    assert oriented["recall"] >= 0.50
+    assert oriented["recall"] > default["recall"]
 
 
 def test_threshold_tradeoff_moves_recall() -> None:

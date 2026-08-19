@@ -24,6 +24,13 @@ def test_omitted_variable_bias_in_expected_direction() -> None:
     assert abs(study.mean_long_x - study.beta_x) < 0.2
 
 
+def test_long_regression_is_the_omitted_variable_correction() -> None:
+    study = omitted_variable_bias_study(
+        n=180, n_reps=120, beta_x=2.0, beta_z=3.0, rho=0.6, seed=2026
+    )
+    assert abs(study.mean_long_x - study.beta_x) < abs(study.mean_short - study.beta_x)
+
+
 def test_linear_fit_on_quadratic_leaves_x2_in_residuals() -> None:
     frame = nonlinear_misspecification_dgp(n=250, seed=2026)
     fit = linear_fit_on_quadratic(frame)
