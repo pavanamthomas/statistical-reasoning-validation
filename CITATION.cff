@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: If you use this repository, please cite it as below.
+title: statistical-reasoning-validation
+authors:
+  - family-names: Thomas
+    given-names: Pavanam
+    email: thomaspavanam@gmail.com
+license: MIT
+repository-code: https://github.com/pavanamthomas/statistical-reasoning-validation
+url: https://github.com/pavanamthomas/statistical-reasoning-validation
+abstract: >
+  Probability, statistical inference, Monte Carlo simulation, diagnostics,
+  and quantitative error analysis. The repository is a reproducible
+  statistical laboratory: identities are checked against closed forms,
+  estimators are checked by simulation, and common inferential mistakes are
+  documented with corrected statements.
+keywords:
+  - statistics
+  - probability
+  - statistical inference
+  - Monte Carlo
+  - bootstrap
+  - hypothesis testing
+  - confidence intervals
+  - model validation
+version: 0.1.0
+date-released: "2026-08-19"
