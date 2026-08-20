@@ -8,7 +8,7 @@ This repository is a statistical laboratory. It checks probability identities ag
 
 Author: Dr. Pavanam Thomas ([GitHub](https://github.com/pavanamthomas), thomaspavanam@gmail.com).
 
-## Recruiter quick start
+## Inspect first
 
 Inspect, in this order:
 
@@ -45,9 +45,7 @@ Quantitative claims fail in recurring ways: a p-value is read as a posterior, a 
 
 ## Methodology
 
-**Problem → formalization → assumptions → computation/estimation → validation → interpretation → limitations**
-
-That sequence is the working method. A function that returns a number is not a validated result. Validation here means either a closed form or a Monte Carlo check under a stated DGP. Interpretation is restricted to that DGP. Limitations are listed below and in the module docstrings.
+Identities are checked against closed forms. Sampling behaviour is estimated by Monte Carlo under a stated DGP. Interpretation is restricted to that DGP.
 
 ## Methods implemented
 

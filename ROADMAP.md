@@ -16,9 +16,13 @@ Current as of August 2026.
 
 Details: `docs/failures_and_corrections.md`.
 
-## Open (issues)
+## Remaining bounds
 
-1. BCa bootstrap intervals are not implemented; the median uses a percentile interval.
+Issues #3 and #4 were closed after percentile intervals for the median and
+a Bonferroni FWER simulation were added. Still unimplemented:
+
+1. BCa bootstrap intervals are not implemented; the median uses a percentile interval
+   ([issue #5](https://github.com/pavanamthomas/statistical-reasoning-validation/issues/5)).
 2. Survey weights and clustered dependence beyond the OLS hetero DGP remain out of scope.
 
 ## Explicitly not in scope
