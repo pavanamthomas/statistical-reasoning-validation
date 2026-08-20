@@ -7,6 +7,7 @@ about a real population.
 """
 
 from statval.bootstrap import (
+    bootstrap_bca_interval,
     bootstrap_percentile_interval,
     bootstrap_replicates,
     mean_statistic,
@@ -46,6 +47,7 @@ __all__ = [
     "accuracy_misleading_demo",
     "bayes_posterior",
     "binary_metrics",
+    "bootstrap_bca_interval",
     "bootstrap_percentile_interval",
     "bootstrap_replicates",
     "compare_ols_standard_errors",

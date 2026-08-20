@@ -5,6 +5,7 @@ from __future__ import annotations
 import numpy as np
 
 from statval.bootstrap import (
+    bootstrap_bca_interval,
     bootstrap_percentile_interval,
     bootstrap_replicates,
     mean_statistic,
@@ -56,3 +57,36 @@ def test_percentile_interval_for_the_median_covers_a_normal_median() -> None:
             hits += 1
     coverage = hits / n_reps
     assert abs(coverage - 0.95) < 0.12
+
+
+def test_bca_is_not_an_alias_of_the_percentile_interval() -> None:
+    rng = np.random.default_rng(2026)
+    sample = rng.exponential(scale=2.0, size=50)
+    plow, phigh, preps = bootstrap_percentile_interval(
+        sample, mean_statistic, n_boot=400, alpha=0.05, seed=2026
+    )
+    blow, bhigh, meta = bootstrap_bca_interval(
+        sample, mean_statistic, n_boot=400, alpha=0.05, seed=2026
+    )
+    assert meta["acceleration"] != 0.0 or abs(meta["z0"]) > 1e-6
+    assert (plow, phigh) != (blow, bhigh)
+    assert preps.size == 400
+    assert blow < bhigh
+
+
+def test_bca_mean_coverage_on_an_exponential_dgp() -> None:
+    rng = np.random.default_rng(11)
+    n_reps = 40
+    hits = 0
+    truth = 2.0
+    for i in range(n_reps):
+        sample = rng.exponential(scale=truth, size=40)
+        low, high, _ = bootstrap_bca_interval(
+            sample, mean_statistic, n_boot=250, alpha=0.05, seed=2000 + i
+        )
+        if interval_covers((low, high), truth):
+            hits += 1
+    coverage = hits / n_reps
+    # Monte Carlo SE at 40 draws is about 0.08. This is not a warranty for
+    # other functionals.
+    assert abs(coverage - 0.95) < 0.20
