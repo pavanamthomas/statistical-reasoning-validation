@@ -55,7 +55,8 @@ Identities are checked against closed forms. Sampling behaviour is estimated by 
 | Sampling | MSE of the mean; standardised means from a skewed parent | MSE declines with n; CLT location/scale |
 | Tests | One-sample t p-values; Type I rate; power curve; misuse demo | Type I near nominal; power rises with n and with the mean shift |
 | Intervals | Student-t mean interval | Monte Carlo coverage near 95% under a Normal DGP |
-| Bootstrap | Percentile interval for the mean; pairs bootstrap of an OLS slope | Identical seed ⇒ identical replicates |
+| Bootstrap | Percentile intervals for the mean and the median; pairs bootstrap of an OLS slope | Identical seed ⇒ identical replicates; median coverage checked on a Normal DGP |
+| Multiple testing | Bonferroni FWER simulation | Unadjusted family-wise error exceeds Bonferroni on the designed battery |
 | Monte Carlo | Bias/variance/MSE of the mean; OLS under heteroskedasticity | Classical versus HC1/HC3 SE and coverage |
 | Regression | Deliberate OVB, quadratic, leverage, collinear, hetero DGPs | Bias sign; residual–x² correlation; Cook’s distance; VIF |
 | Classification | Accuracy, precision, recall, specificity, F1, thresholds, reliability | Majority classifier: high accuracy, recall 0 |
