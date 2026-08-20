@@ -4,11 +4,11 @@
 
 Probability, statistical inference, Monte Carlo simulation, diagnostics, and quantitative error analysis.
 
-This repository is a statistical laboratory. It checks probability identities against closed forms, estimates sampling behaviour by simulation, and records common inferential mistakes with corrected statements. It is written as working notes for quantitative review — including review of mathematical and statistical arguments in AI-evaluator settings — not as a product, a dashboard, or a claim of empirical discovery.
+This repository is a statistical laboratory. It checks probability identities against closed forms, estimates sampling behaviour by simulation, and records common inferential mistakes with corrected statements. It is working notes for quantitative review, not a product, a dashboard, or a claim of empirical discovery.
 
 Author: Dr. Pavanam Thomas ([GitHub](https://github.com/pavanamthomas), thomaspavanam@gmail.com).
 
-## Inspect first
+## Reading order
 
 Inspect, in this order:
 
