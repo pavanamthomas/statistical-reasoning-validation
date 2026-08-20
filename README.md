@@ -14,7 +14,7 @@ Inspect, in this order:
 
 1. [`docs/statistical_error_catalogue.md`](docs/statistical_error_catalogue.md) — forty error patterns, each with an incorrect claim, why it fails, a corrected statement, and a small example.
 2. [`docs/failures_and_corrections.md`](docs/failures_and_corrections.md) — failures the tests are required to keep visible.
-3. [`ROADMAP.md`](ROADMAP.md) and GitHub Issues — bounds and open checks.
+3. [`ROADMAP.md`](ROADMAP.md) — remaining bounds (issues #3–#5 are closed).
 4. [`tests/`](tests/) — property checks (Bayes arithmetic, LLN MSE, interval coverage, bootstrap seeds, omitted-variable bias direction, robust versus classical SEs, accuracy versus recall, power).
 5. [`src/statval/testing.py`](src/statval/testing.py) and [`src/statval/monte_carlo.py`](src/statval/monte_carlo.py) — p-value misuse demonstration; heteroskedasticity and HC1/HC3 coverage simulation.
 6. [`notebooks/01_coverage_and_power.ipynb`](notebooks/01_coverage_and_power.ipynb) — coverage of a 95% mean interval and a power curve, both labelled as simulations.
@@ -33,7 +33,7 @@ Python 3.11 or newer.
 
 Quantitative claims fail in recurring ways: a p-value is read as a posterior, a wide interval is treated as “no effect,” a high R² is treated as identification, accuracy is quoted on a rare-event task, conventional standard errors are trusted under heteroskedasticity. The laboratory makes those failures visible under **known data-generating processes**, where the truth is available and the mistake can be named.
 
-## Skills demonstrated
+## What is checked
 
 - Probability: discrete random variables, expectation, variance, covariance, conditional probability, Bayes’ rule.
 - Sampling: law of large numbers, central limit theorem, Monte Carlo sampling variability.
