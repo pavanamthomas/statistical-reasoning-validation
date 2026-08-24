@@ -1,7 +1,6 @@
 # Data policy
 
-This repository is a statistical laboratory. It does not ship observational
-microdata, survey extracts, or proprietary files.
+No survey files. Probability identities and inferential mistakes are checked on closed forms and on draws from a stated DGP.
 
 ## What is used
 
@@ -21,9 +20,7 @@ for a real population, a published empirical study, or a deployed model.
 
 ## Regeneration
 
-Figures and tables under `outputs/` are disposable. They are written by
-`python scripts/run_all.py` and are ignored by git except for `.gitkeep`
-placeholders. A clean clone plus the commands in the README regenerates them.
+Coverage plots and catalogue figures under `outputs/` come from `python scripts/run_all.py` and are not source.
 
 ## Third-party code
 

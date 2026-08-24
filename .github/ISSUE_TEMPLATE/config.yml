@@ -1,1 +1,5 @@
 blank_issues_enabled: true
+contact_links:
+  - name: Inferential bounds already in the catalogue
+    url: https://github.com/pavanamthomas/statistical-reasoning-validation/blob/main/docs/statistical_error_catalogue.md
+    about: Type I / Type II, coverage, and p-value misuse that are already named.
