@@ -1,14 +1,14 @@
 ---
-name: Limitation
-about: Record a bound on what this laboratory identifies or computes
-title: "[limitation] "
+name: Inferential bound
+about: A probability or testing claim this lab does not establish
+title: "[bound] "
 labels: ["limitation"]
 ---
 
-## What is limited
+## Statistical claim that is out of reach
 
-## Why this is a bound rather than a bug
+## Error type (Type I, Type II, coverage, misuse of a p-value)
 
-## What would be required to go further
+## DGP that already exhibits the bound
 
-## Related tests or notes
+## What a coverage table does not license

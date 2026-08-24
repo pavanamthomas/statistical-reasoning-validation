@@ -1,12 +1,12 @@
 ---
-name: Validation gap
-about: A property that should be checked, or a check that is too weak
-title: "[validation] "
+name: Simulation gap
+about: A coverage, power, or identity check that is too weak
+title: "[check] "
 labels: ["validation"]
 ---
 
 ## Claim that is insufficiently checked
 
-## DGP or identity that would expose the gap
+## Closed form or Monte Carlo that would expose the gap
 
 ## Proposed check

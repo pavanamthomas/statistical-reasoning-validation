@@ -1,6 +1,6 @@
 # Roadmap
 
-Current as of August 2026.
+Simulation and catalogue limits remaining after the closed Type I / coverage issues (August 2026).
 
 ## In scope now
 

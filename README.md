@@ -4,13 +4,11 @@
 
 Probability, statistical inference, Monte Carlo simulation, diagnostics, and quantitative error analysis.
 
-This repository is a statistical laboratory. It checks probability identities against closed forms, estimates sampling behaviour by simulation, and records common inferential mistakes with corrected statements. It is working notes for quantitative review, not a product, a dashboard, or a claim of empirical discovery.
+Probability identities against closed forms, sampling behaviour by simulation, and common inferential mistakes with corrected statements. Working notes for quantitative review, not a dashboard or a claim of empirical discovery.
 
-Author: Dr. Pavanam Thomas ([GitHub](https://github.com/pavanamthomas), thomaspavanam@gmail.com).
+Dr. Pavanam Thomas · [pavanamthomas](https://github.com/pavanamthomas) · thomaspavanam@gmail.com
 
-## Reading order
-
-Inspect, in this order:
+## Where the mistakes are named
 
 1. [`docs/statistical_error_catalogue.md`](docs/statistical_error_catalogue.md) — forty error patterns, each with an incorrect claim, why it fails, a corrected statement, and a small example.
 2. [`docs/failures_and_corrections.md`](docs/failures_and_corrections.md) — failures the tests are required to keep visible.
@@ -29,7 +27,7 @@ python scripts/run_all.py
 
 Python 3.11 or newer.
 
-## What problem this repository addresses
+## Why a known DGP is the right object here
 
 Quantitative claims fail in recurring ways: a p-value is read as a posterior, a wide interval is treated as “no effect,” a high R² is treated as identification, accuracy is quoted on a rare-event task, conventional standard errors are trusted under heteroskedasticity. The laboratory makes those failures visible under **known data-generating processes**, where the truth is available and the mistake can be named.
 

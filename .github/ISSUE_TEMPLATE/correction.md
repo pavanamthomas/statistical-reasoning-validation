@@ -1,14 +1,14 @@
 ---
-name: Correction
-about: A documented failure and the correction that follows from it
+name: Inferential correction
+about: A misread p-value, interval, or accuracy number and the corrected statement
 title: "[correction] "
 labels: ["correction"]
 ---
 
-## What failed
+## Incorrect inferential sentence
 
-## Diagnostic or counterexample
+## Why it fails on the known DGP
 
-## Correction (estimator, specification, or interpretation)
+## Corrected statement
 
-## What remains unknown
+## What the simulation still does not show
